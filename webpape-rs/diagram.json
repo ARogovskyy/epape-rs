@@ -1,0 +1,66 @@
+{
+    "version": 1,
+    "editor": "wokwi",
+    "parts": [
+        {
+            "type": "board-esp32-c6-devkitc-1",
+            "id": "esp-c6",
+            "top": 45,
+            "left": 0,
+            "attrs": {
+                "flashSize": "16"
+            }
+        },
+        {
+            "type": "board-esp32-s3-devkitc-1",
+            "id": "esp-s3",
+            "top": 0,
+            "left": 150,
+            "attrs": {
+                "flashSize": "16"
+            }
+        }
+    ],
+    "connections": [
+        [
+            "esp-s3:TX",
+            "$serialMonitor:RX",
+            "",
+            []
+        ],
+        [
+            "esp-s3:RX",
+            "$serialMonitor:TX",
+            "",
+            []
+        ],
+        [
+            "esp-s3:3V3.1",
+            "esp-c6:3V3",
+            "red",
+            []
+        ],
+        [
+            "esp-s3:GND.1",
+            "esp-c6:GND.2",
+            "red",
+            []
+        ],
+        [
+            "esp-s3:6",
+            "esp-c6:2",
+            "red",
+            []
+        ],
+        [
+            "esp-s3:7",
+            "esp-c6:3",
+            "red",
+            []
+        ]
+    ],
+    "serialMonitor": {
+        "display": "terminal",
+        "convertEol": true
+    }
+}

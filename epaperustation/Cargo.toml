@@ -1,0 +1,25 @@
+[package]
+name = "epaperustation"
+version = "0.1.0"
+edition = "2024"
+authors = ["Alexander Rogovskyy"]
+description = "Software to interface with ESP32-C6 antennas running the OpenEPaperLink firmware"
+license = "MIT"
+
+[dependencies]
+anyhow = "1.0.98"
+async-watcher = "0.3.0"
+bitvec = "1.0.1"
+clap = { version = "4.5.39", features = ["derive"] }
+env_logger = { version = "0.11.8", features = ["kv"] }
+epape-rs = { version = "0.1.0", path = "../epape-rs", default-features = false, features = [
+    "std",
+] }
+hex = "0.4.3"
+l0g = { version = "1.0.0", features = ["log"] }
+log = { version = "0.4.27", features = ["kv_std"] }
+md5 = "0.7.0"
+rand = "0.9.1"
+tokio = { version = "1.45.1", features = ["full"] }
+tokio-serial = "5.4.5"
+zune-image = "0.4.15"

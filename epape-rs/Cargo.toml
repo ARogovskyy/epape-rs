@@ -1,0 +1,28 @@
+[package]
+name = "epape-rs"
+version = "0.1.0"
+edition = "2024"
+authors = ["Alexander Rogovskyy"]
+description = "OpenEPaperLink protocol implementation in rust"
+license = "MIT"
+
+[dependencies]
+embedded-io-async = { version = "0.6.1", optional = true }
+futures-io = { version = "0.3.31", default-features = false, optional = true }
+futures-util = { version = "0.3.31", default-features = false, optional = true }
+l0g = "1.0.0"
+open-enum = "0.5.2"
+thiserror = { version = "2.0.12", default-features = false }
+zerocopy = { version = "0.8.25", features = ["derive"] }
+
+[features]
+futures = ["dep:futures-io", "dep:futures-util", "futures-util/io"]
+embedded-io = ["dep:embedded-io-async"]
+std = [
+    "embedded-io-async/std",
+    "futures-io/std",
+    "futures-util/std",
+    "open-enum/std",
+    "thiserror/std",
+    "zerocopy/std",
+]

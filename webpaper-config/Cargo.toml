@@ -1,0 +1,28 @@
+[package]
+name = "webpaper-config"
+version = "0.1.0"
+edition = "2024"
+authors = ["Alexander Rogovskyy"]
+license = "MIT"
+
+[dependencies]
+defmt = { version = "1.0.1", default-features = false, optional = true }
+zerocopy = { version = "0.8.26", default-features = false, features = [
+    "derive",
+] }
+clap = { version = "4.5.40", features = ["derive"], optional = true }
+heapless = { version = "0.8.0", default-features = false, features = ["serde"] }
+postcard = { version = "1.1.2", default-features = false }
+serde = { version = "1.0.219", default-features = false }
+
+[features]
+default = ["clap"]
+
+[dev-dependencies]
+espflash = { version = "3.3.0" }
+miette = { version = "7.6.0", features = ["fancy"] }
+esp-idf-part = "0.5.0"
+
+[[example]]
+name = "flash-config"
+required-features = ["clap"]

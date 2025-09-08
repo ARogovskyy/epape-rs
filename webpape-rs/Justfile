@@ -1,0 +1,3 @@
+# Starts the serial monitor
+monitor config='debug':
+    espflash monitor --before no-reset-no-sync --chip esp32s3 --elf webpape-rs/target/xtensa-esp32s3-none-elf/{{config}}/webpape-rs --log-format defmt
